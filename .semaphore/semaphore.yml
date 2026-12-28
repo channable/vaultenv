@@ -20,7 +20,7 @@ blocks:
             - "checkout"
 
             # Download and verify Nix installation script.
-            - curl -o install-nix-2.24.12 https://releases.nixos.org/nix/nix-2.24.12/install
+            - curl -o install-nix-2.36.1 https://releases.nixos.org/nix/nix-2.36.1/install
             - sha256sum --check .semaphore/install-nix.sha256
 
             # Restore `/nix` cache. Create the directory first, otherwise we encounter
@@ -34,7 +34,7 @@ blocks:
             - unset LD_LIBRARY_PATH
 
             # Install Nix and source the shell configuration immediately.
-            - "sh ./install-nix-2.24.12 --no-daemon"
+            - "sh ./install-nix-2.36.1 --no-daemon"
             # Enable `nix-command` feature, which `nix build` needs to build
             - "sudo mkdir /etc/nix"
             - "echo 'experimental-features = nix-command' | sudo tee -a /etc/nix/nix.conf"
@@ -83,11 +83,11 @@ blocks:
             - "checkout"
 
             # Download and verify Nix installation script.
-            - curl -o install-nix-2.24.12 https://releases.nixos.org/nix/nix-2.24.12/install
+            - curl -o install-nix-2.36.1 https://releases.nixos.org/nix/nix-2.36.1/install
             - sha256sum --check .semaphore/install-nix.sha256
 
             # Install Nix
-            - "yes | sh ./install-nix-2.24.12 --daemon-user-count 2"
+            - "yes | sh ./install-nix-2.36.1 --daemon-user-count 2"
             - "echo 'experimental-features = nix-command flakes' | sudo tee -a /etc/nix/nix.conf"
             - "echo 'max-jobs = auto' | sudo tee -a /etc/nix/nix.conf"
             - "echo 'trusted-users = root semaphore' | sudo tee -a /etc/nix/nix.conf"
